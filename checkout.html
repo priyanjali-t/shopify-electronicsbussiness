@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout — Volt Electronics</title>
+    <meta name="description" content="Secure checkout with customer details, shipping, and payment placeholder.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <nav class="nav-links flex" aria-label="Main">
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+          <a href="products.html">All Products</a>
+        </nav>
+        <div class="actions flex">
+          <a href="account.html"><span data-auth-name>Account</span></a>
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+          <button class="mobile-toggle" data-mobile-toggle aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+      <div class="mobile-overlay" data-mobile-overlay></div>
+      <div class="mobile-drawer" data-mobile-menu aria-hidden="true">
+        <div class="mobile-drawer-header flex between">
+          <strong>Menu</strong>
+          <button class="mobile-toggle" data-mobile-close aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-drawer-body" aria-label="Mobile">
+          <a href="products.html?category=audio" data-variant="audio">Audio</a>
+          <a href="products.html?category=computers" data-variant="computers">Computers</a>
+          <a href="products.html?category=wearables" data-variant="wearables">Wearables</a>
+          <a href="products.html" data-variant="all">All Products</a>
+          <hr style="border-color:var(--color-border)">
+     
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <h1 class="mb-2">Checkout</h1>
+      <div class="grid grid-2">
+        <form id="checkout" class="surface stack p-16" style="border-radius:var(--radius)" novalidate>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" class="input" required>
+              <div class="error" data-err-name></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" class="input" required>
+              <div class="error" data-err-email></div>
+            </div>
+          </div>
+          <div class combinaison="grid grid-2">
+            <div class="field">
+              <label for="address">Address</label>
+              <input id="address" class="input" required>
+              <div class="error" data-err-address></div>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" class="input" required>
+              <div class="error" data-err-city></div>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="state">State</label>
+              <input id="state" class="input" required>
+              <div class="error" data-err-state></div>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP</label>
+              <input id="zip" class="input" required pattern="\\d{4,6}">
+              <div class="error" data-err-zip></div>
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <input id="country" class="input" required>
+              <div class="error" data-err-country></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Shipping</label>
+            <div class="flex wrap">
+              <label class="pill"><input type="radio" name="ship" value="standard" checked> <span class="muted">Standard (3–5 days) — $8</span></label>
+              <label class="pill"><input type="radio" name="ship" value="express"> <span class="muted">Express (1–2 days) — $20</span></label>
+              <label class="pill"><input type="radio" name="ship" value="pickup"> <span class="muted">Store pickup — Free</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Payment</label>
+            <div class="surface p-16" style="border-radius:10px">
+              <p class="muted">Payment integration placeholder. In production, integrate Stripe/PayPal.</p>
+            </div>
+          </div>
+          <button class="btn" type="submit">Place Order</button>
+        </form>
+        <div class="surface stack p-16" style="border-radius:var(--radius)">
+          <h2 class="mb-2">Order Summary</h2>
+          <div id="summary-list" class="stack"></div>
+          <hr style="border-color:var(--color-border)">
+          <div class="flex between"><span>Subtotal</span><strong id="sum-subtotal">$0.00</strong></div>
+          <div class="flex between"><span>Shipping</span><strong id="sum-shipping">$0.00</strong></div>
+          <div class="flex between"><span>Tax</span><strong id="sum-tax">$0.00</strong></div>
+          <div class="flex between"><span>Total</span><strong id="sum-total">$0.00</strong></div>
+        </div>
+      </div>
+      <div id="success" class="surface stack hide p-16" style="border-radius:var(--radius); margin-top:1rem">
+        <h2>Order placed successfully</h2>
+        <p class="muted">A confirmation email has been sent. You can view your order in your account.</p>
+        <a class="btn" href="account.html">Go to Account</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="brand"><span class="logo">⚡</span><span>Volt Electronics</span></div>
+        </div>
+      </div>
+      <br>
+       <p>© 2026 Volt Electronics All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const list = document.getElementById('summary-list');
+        const cart = App.getCart();
+        if(!cart.length){ list.innerHTML = '<p>Your cart is empty. <a href="products.html">Shop products</a></p>'; }
+        else {
+          list.innerHTML = cart.map(i=> `
+            <div class="flex between">
+              <div class="flex">
+                <img src="${i.img}" alt="${i.name}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--color-border)">
+                <div><strong>${i.name}</strong><div class="muted">${i.variant?.color} • ${i.variant?.option} × ${i.qty}</div></div>
+              </div>
+              <div>${App.formatCurrency(i.price*i.qty)}</div>
+            </div>
+          `).join('');
+        }
+        const totals = App.cartTotals();
+        document.getElementById('sum-subtotal').textContent = App.formatCurrency(totals.subtotal);
+        document.getElementById('sum-shipping').textContent = App.formatCurrency(totals.shipping);
+        document.getElementById('sum-tax').textContent = App.formatCurrency(totals.tax);
+        document.getElementById('sum-total').textContent = App.formatCurrency(totals.total);
+
+        const form = document.getElementById('checkout');
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const data = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            address: document.getElementById('address').value.trim(),
+            city: document.getElementById('city').value.trim(),
+            state: document.getElementById('state').value.trim(),
+            zip: document.getElementById('zip').value.trim(),
+            country: document.getElementById('country').value.trim(),
+            shipping: form.querySelector('input[name="ship"]:checked')?.value || 'standard'
+          };
+          let valid = true;
+          function req(id){ const v = data[id]; const el = document.querySelector(`[data-err-${id}]`); if(!v){ el.textContent='Required'; valid=false } else { el.textContent='' } }
+          ['name','email','address','city','state','zip','country'].forEach(req);
+          if(!/^[^@]+@[^@]+\.[^@]+$/.test(data.email)){ document.querySelector('[data-err-email]').textContent='Invalid email'; valid=false }
+          if(!valid) return;
+          const user = App.getUser();
+          const order = {
+            id: App.cryptoRandom(),
+            items: cart,
+            totals: App.cartTotals(),
+            customer: data,
+            userId: user?.id || null,
+            createdAt: Date.now(),
+            status: 'processing'
+          };
+          App.addOrder(order);
+          App.clearCart();
+          document.getElementById('success').classList.remove('hide');
+          window.scrollTo({ top: 0, behavior:'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

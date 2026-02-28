@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up — Volt Electronics</title>
+    <meta name="description" content="Create your account to manage orders and profile.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <div class="actions flex">
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+        </div>
+      </div>
+    </header>
+    <main class="container section">
+      <div class="grid grid-2">
+        <form id="signup" class="surface stack" style="border-radius:var(--radius); padding:1rem" novalidate>
+          <h1>Create Account</h1>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" class="input" required>
+            <div class="error" data-err-name></div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" class="input" required>
+            <div class="error" data-err-email></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" class="input" required minlength="6">
+            <div class="error" data-err-password></div>
+          </div>
+          <button class="btn" type="submit">Sign Up</button>
+          <p class="muted">Already have an account? <a href="login.html">Sign in</a></p>
+        </form>
+        <div class="surface stack" style="border-radius:var(--radius); padding:1rem">
+          <h2>Why join?</h2>
+          <p class="muted">Access order history and faster checkout.</p>
+        </div>
+      </div>
+      
+    </main>
+    <script src="assets/js/app.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const form = document.getElementById('signup');
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value.trim();
+          let valid = true;
+          function setErr(sel, msg){ document.querySelector(sel).textContent = msg }
+          setErr('[data-err-name]',''); setErr('[data-err-email]',''); setErr('[data-err-password]','');
+          if(name.length<2){ setErr('[data-err-name]','Enter your name'); valid=false }
+          if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ setErr('[data-err-email]','Invalid email'); valid=false }
+          if(password.length<6){ setErr('[data-err-password]','Min 6 characters'); valid=false }
+          if(!valid) return;
+          App.signup({ name, email, password });
+          location.href = 'account.html';
+        });
+      });
+    </script>
+  </body>
+</html>
+

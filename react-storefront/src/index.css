@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --max: 1200px; }
+html, body, #root { height: 100%; }
+body { @apply bg-[linear-gradient(180deg,#0b1220,#0a0f1a)] text-text overflow-x-hidden; }
+.container { max-width: var(--max); margin-inline:auto; padding-inline: 16px; }
+.card { @apply bg-surf border border-bd rounded-r overflow-hidden transition transform duration-300 ease-in-out; }
+.card:hover { box-shadow: 0 16px 30px rgba(0,0,0,.35); transform: translateY(-2px); }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-slate-900 bg-gradient-to-b from-pri to-sky-600 px-4 py-2 min-h-[44px] shadow; transition: filter .3s ease-in-out, transform .3s ease-in-out; }
+.btn:hover { filter: brightness(1.05); }
+.btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-bd px-4 py-2 min-h-[44px] text-text; }
+.input { @apply bg-elev border border-bd rounded-lg px-3 py-2 text-text outline-none; }
+.chip { @apply inline-flex items-center gap-2 bg-[#0b152a] border border-bd px-3 py-1 rounded-full text-muted text-sm; }
+.hero-visual { @apply relative border border-bd rounded-xl overflow-hidden min-h-[320px] bg-elev; }
+.floating { @apply absolute bottom-0 left-0 right-0 h-[180px]; background: linear-gradient(90deg,rgba(14,165,233,.08),rgba(34,197,94,.08)); }
+.grid-4 { @apply grid gap-4; grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 1024px){ .grid-4 { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 768px){ .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px){ .grid-4 { grid-template-columns: repeat(1, minmax(0,1fr)); } }
+.sticky-header { @apply sticky top-0 z-30 border-b border-bd; backdrop-filter: blur(12px); transition: padding .3s ease-in-out, background-color .3s ease-in-out; background: rgba(11,18,32,.7); }
+.sticky-header.shrink { background: rgba(11,18,32,.9); }

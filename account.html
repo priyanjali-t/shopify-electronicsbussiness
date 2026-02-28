@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account — Volt Electronics</title>
+    <meta name="description" content="Manage your profile and view order history.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <nav class="nav-links flex" aria-label="Main">
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+          <a href="products.html">All Products</a>
+        </nav>
+        <div class="actions flex">
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+          <button class="mobile-toggle" data-mobile-toggle aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+    </header>
+    <main class="container section">
+      <div id="guest" class="surface stack" style="border-radius:var(--radius); padding:1rem; display:none">
+        <h1>Welcome</h1>
+        <p class="muted">Please sign in to manage your account.</p>
+        <div class="flex">
+          <a class="btn" href="login.html">Sign In</a>
+          <a class="btn btn-outline" href="signup.html">Create Account</a>
+        </div>
+      </div>
+      <div id="account" class="grid grid-2" style="display:none">
+        <div class="surface stack" style="border-radius:var(--radius); padding:1rem">
+          <h1>Profile</h1>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" class="input">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" class="input" disabled>
+          </div>
+          <div class="flex">
+            <button class="btn" id="save">Save</button>
+            <button class="btn btn-outline" id="logout">Log Out</button>
+          </div>
+        </div>
+        <div class="surface stack" style="border-radius:var(--radius); padding:1rem">
+          <h2>Order History</h2>
+          <div id="orders" class="stack"></div>
+        </div>
+      </div>
+    </main>
+  
+    <script src="assets/js/app.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const user = App.getUser();
+        const guest = document.getElementById('guest');
+        const acc = document.getElementById('account');
+        if(!user){ guest.style.display='block'; return }
+        acc.style.display='grid';
+        document.getElementById('name').value = user.name;
+        document.getElementById('email').value = user.email;
+        document.getElementById('save').addEventListener('click', ()=>{
+          const u = App.getUser(); if(!u) return;
+          u.name = document.getElementById('name').value.trim() || u.name;
+          App.setUser(u);
+          alert('Profile updated');
+        });
+        document.getElementById('logout').addEventListener('click', App.logout);
+
+        const orders = App.getOrders().filter(o=> !user || o.userId===user.id);
+        const list = document.getElementById('orders');
+        if(!orders.length){
+          list.innerHTML = '<p class="muted">No orders yet.</p>';
+        } else {
+          list.innerHTML = orders.map(o=> `
+            <div class="surface px-4 py-4" style="border-radius:10px">
+              <div class="flex between wrap">
+                <strong>Order #${o.id.slice(-6)}</strong>
+                <span class="chip">${new Date(o.createdAt).toLocaleString()}</span>
+              </div>
+              <div class="muted mt-2">${o.items.length} items • Total ${App.formatCurrency(o.totals.total)}</div>
+            </div>
+          `).join('');
+        }
+      });
+    </script>
+  </body>
+</html>
+

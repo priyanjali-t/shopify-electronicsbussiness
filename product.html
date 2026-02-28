@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product — Volt Electronics</title>
+    <meta name="description" content="Product details, large images, variants, reviews, and secure checkout.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <nav class="nav-links flex" aria-label="Main">
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+          <a href="products.html">All Products</a>
+        </nav>
+        <div class="actions flex">
+          <a href="account.html"><span data-auth-name>Account</span></a>
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+          <button class="mobile-toggle" data-mobile-toggle aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+      <div class="mobile-overlay" data-mobile-overlay></div>
+      <div class="mobile-drawer" data-mobile-menu aria-hidden="true">
+        <div class="mobile-drawer-header flex between">
+          <strong>Menu</strong>
+          <button class="mobile-toggle" data-mobile-close aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-drawer-body" aria-label="Mobile">
+          <a href="products.html?category=audio" data-variant="audio">Audio</a>
+          <a href="products.html?category=computers" data-variant="computers">Computers</a>
+          <a href="products.html?category=wearables" data-variant="wearables">Wearables</a>
+          <a href="products.html" data-variant="all">All Products</a>
+          <hr style="border-color:var(--color-border)">
+        
+        </nav>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div id="pdp" class="grid grid-2"></div>
+      <section class="section">
+        <h2 class="mb-2">Customer Reviews</h2>
+        <div id="reviews" class="stack"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="brand"><span class="logo">⚡</span><span>Volt Electronics</span></div>
+          <p class="muted mt-2">Modern electronics for work and play.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+     <br>
+       <p>© 2026 Volt Electronics All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/products.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const params = new URLSearchParams(location.search);
+        const id = params.get('id');
+        const p = Catalog.findProductById(id);
+        const root = document.getElementById('pdp');
+        if(!p){ root.innerHTML = '<p>Product not found.</p>'; return }
+
+        function galleryHTML(){
+          const thumbs = p.images.map((src,i)=> `<img data-idx="${i}" src="${src}" alt="${p.name} image ${i+1}" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--color-border);cursor:pointer">`).join('');
+          return `
+            <div class="stack">
+              <div class="surface" style="border-radius:var(--radius); overflow:hidden">
+                <img id="mainImg" src="${p.images[0]}" alt="${p.name} main image" style="width:100%;aspect-ratio:1/1;object-fit:cover">
+              </div>
+              <div class="flex wrap" id="thumbs">${thumbs}</div>
+            </div>
+          `;
+        }
+        function optionsHTML(){
+          const colors = (p.colors || ['Default']).map((c,i)=> `<option ${i===0?'selected':''}>${c}</option>`).join('');
+          const opts = (p.options || ['Standard']).map((o,i)=> `<option ${i===0?'selected':''}>${o}</option>`).join('');
+          return `
+            <div class="stack">
+              <div>
+                <label for="color">Color</label>
+                <select id="color" class="input">${colors}</select>
+              </div>
+              <div>
+                <label for="option">Option</label>
+                <select id="option" class="input">${opts}</select>
+              </div>
+              <div class="flex">
+                <label class="sr-only" for="qty">Quantity</label>
+                <input id="qty" class="input" type="number" min="1" value="1" style="width:100px">
+                <button class="btn" id="add">Add to Cart</button>
+                <button class="btn btn-outline" id="wish">Wishlist</button>
+              </div>
+            </div>
+          `;
+        }
+        root.innerHTML = `
+          <div>${galleryHTML()}</div>
+          <div class="stack">
+            <h1>${p.name}</h1>
+            <div class="muted">Rating: ${p.rating}★ (${p.reviews} reviews)</div>
+            <div class="price" id="price"></div>
+            <p class="muted">${p.description}</p>
+            ${optionsHTML()}
+          </div>
+        `;
+        const priceEl = document.getElementById('price');
+        priceEl.textContent = App.formatCurrency(p.price);
+
+        document.getElementById('thumbs').addEventListener('click', (e)=>{
+          const idx = e.target?.getAttribute('data-idx');
+          if(idx){ document.getElementById('mainImg').src = p.images[Number(idx)] }
+        });
+        document.getElementById('add').addEventListener('click', ()=>{
+          const color = document.getElementById('color').value;
+          const opt = document.getElementById('option').value;
+          const qty = Number(document.getElementById('qty').value) || 1;
+          App.addToCart({ id:p.id, name:p.name, price:p.price, img:p.images[0], variant:{ color, option: opt }, qty });
+          document.getElementById('add').textContent = 'Added ✔';
+          setTimeout(()=> document.getElementById('add').textContent = 'Add to Cart', 1200);
+        });
+        document.getElementById('wish').addEventListener('click', (e)=>{
+          const active = App.toggleWishlist(p.id);
+          e.currentTarget.textContent = active ? 'Wishlisted ❤' : 'Wishlist';
+        });
+
+        const reviews = document.getElementById('reviews');
+        reviews.innerHTML = `
+          <div class="surface px-4 py-4" style="border-radius:var(--radius)">
+            <strong>Great quality</strong>
+            <p class="muted">Exceeded expectations — build and sound are fantastic.</p>
+          </div>
+          <div class="surface px-4 py-4" style="border-radius:var(--radius)">
+            <strong>Worth the price</strong>
+            <p class="muted">Solid performance and battery life.</p>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>

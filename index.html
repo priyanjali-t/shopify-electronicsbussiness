@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Volt Electronics — Modern Gear for Work and Play</title>
+    <meta name="description" content="Shop modern electronics: headphones, laptops, wearables, audio, and more. Free shipping over $200.">
+    <meta name="keywords" content="electronics, audio, laptops, cameras, gaming, smartwatch">
+    <meta property="og:title" content="Volt Electronics">
+    <meta property="og:description" content="Modern electronics for work and play">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' rx='20' fill='%230ea5e9'/%3E%3Cpath d='M26 50 L48 22 L42 44 L70 44 L48 72 L54 50 Z' fill='%230f172a'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html" aria-label="Volt Electronics">
+          <span class="logo" aria-hidden="true">⚡</span>
+          <span>Volt Electronics</span>
+        </a>
+        <nav class="nav-links flex" aria-label="Main">
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+          <a href="products.html">All Products</a>
+        </nav>
+        <div class="actions flex">
+          <a href="account.html" aria-label="Account"><span data-auth-name>Account</span></a>
+          <a href="cart.html" aria-label="Cart">Cart <span class="cart-count" data-cart-count>0</span></a>
+          <button class="mobile-toggle" data-mobile-toggle aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+      <div class="mobile-overlay" data-mobile-overlay></div>
+      <div class="mobile-drawer" data-mobile-menu aria-hidden="true">
+        <div class="mobile-drawer-header flex between">
+          <strong>Menu</strong>
+          <button class="mobile-toggle" data-mobile-close aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-drawer-body" aria-label="Mobile">
+          <a href="products.html?category=audio" data-variant="audio">Audio</a>
+          <a href="products.html?category=computers" data-variant="computers">Computers</a>
+          <a href="products.html?category=wearables" data-variant="wearables">Wearables</a>
+          <a href="products.html" data-variant="all">All Products</a>
+          <hr style="border-color:var(--color-border)">
+        
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="container hero">
+        <div class="stack">
+          <div class="eyebrow">NEW SEASON • ELECTRONICS</div>
+          <h1>Elevate your setup with premium gear</h1>
+          <p class="muted">Discover headphones, laptops, wearables, audio, and more — curated for performance and design. Free shipping over $200.</p>
+          <div class="flex">
+            <a class="btn" href="products.html">Shop All</a>
+            <a class="btn btn-outline" href="products.html?category=audio">Explore Audio</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/img/hero1.jpg" alt="Premium electronics collage" style="width:100%;height:100%;object-fit:cover;opacity:.8">
+          <div class="floating" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="container section stack-lg">
+        <div class="carousel" id="promo-carousel" aria-label="Promotions carousel">
+          <div class="carousel-track">
+            <div class="slide"><img src="assets/img/free shipping.png" alt=""></div>
+            <div class="slide"><img src="assets/img/New Arrivals Wearables.png" alt=""></div>
+            <div class="slide"><img src="assets/img/save 20.png" alt=""></div>
+          </div>
+          <div class="controls">
+            <button aria-label="Previous slide" data-prev>‹</button>
+            <button aria-label="Next slide" data-next>›</button>
+          </div>
+          <div class="dots" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="flex between wrap mb-2">
+          <h2>Featured Products</h2>
+          <a class="btn btn-outline" href="products.html">Browse All</a>
+        </div>
+        <div id="featured-grid" class="grid grid-4"></div>
+      </section>
+
+      <section class="container section">
+        <h2 class="mb-2">Offers</h2>
+        <div class="grid grid-3">
+          <div class="card elev">
+            <div class="card-content stack">
+              <span class="chip">Bundle</span>
+              <h3>Audio Starter Pack</h3>
+              <p class="muted">Headphones + Bluetooth speaker — save 20%</p>
+              <a class="btn" href="products.html?category=audio">Shop Bundle</a>
+            </div>
+          </div>
+          <div class="card elev">
+            <div class="card-content stack">
+              <span class="chip">Deal</span>
+              <h3>Monitors Event</h3>
+              <p class="muted">4K displays with pro color — $50 off</p>
+              <a class="btn" href="products.html?category=monitors">Explore</a>
+            </div>
+          </div>
+          <div class="card elev">
+            <div class="card-content stack">
+              <span class="chip">Free</span>
+              <h3>Shipping Over $200</h3>
+              <p class="muted">Automatic at checkout for eligible carts</p>
+              <a class="btn" href="products.html">Start Shopping</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <h2 class="mb-2">What Customers Say</h2>
+        <div class="grid grid-3">
+          <div class="surface p-16" style="border-radius:var(--radius)">
+            <strong>“Premium quality”</strong>
+            <p class="muted">Build and sound are fantastic. Quick shipping.</p>
+            <span class="chip mt-2">Ava R.</span>
+          </div>
+          <div class="surface p-16" style="border-radius:var(--radius)">
+            <strong>“Great value”</strong>
+            <p class="muted">Laptop screen is gorgeous — battery lasts long.</p>
+            <span class="chip mt-2">Noah K.</span>
+          </div>
+          <div class="surface p-16" style="border-radius:var(--radius)">
+            <strong>“Reliable store”</strong>
+            <p class="muted">Easy checkout and order tracking from my account.</p>
+            <span class="chip mt-2">Mia S.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="grid grid-3">
+          <a class="card elev" href="products.html?category=audio" aria-label="Shop Audio">
+            <div class="card-media"><img src="assets/img/AeroSound Wireless Headphones.jpg" alt="Headphones"></div>
+            <div class="card-content"><h3>Audio</h3><p class="muted">Speakers, headphones, and more</p></div>
+          </a>
+          <a class="card elev" href="products.html?category=computers" aria-label="Shop Computers">
+            <div class="card-media"><img src="assets/img/ZenBook Ultra 14.jpg" alt="Laptop"></div>
+            <div class="card-content"><h3>Computers</h3><p class="muted">Laptops and accessories</p></div>
+          </a>
+          <a class="card elev" href="products.html?category=wearables" aria-label="Shop Wearables">
+            <div class="card-media"><img src="assets/img/Volt Pro Smartwatch.jpg" alt="Smartwatch"></div>
+            <div class="card-content"><h3>Wearables</h3><p class="muted">Trackers and smartwatches</p></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="brand"><span class="logo">⚡</span><span>Volt Electronics</span></div>
+          <p class="muted mt-2">Designed for performance and style. Your destination for modern electronics.</p>
+          <div class="subscribe">
+            <input class="input" type="email" placeholder="Your email" aria-label="Newsletter email">
+            <button class="btn">Subscribe</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+        </div>
+        <div class="footer-col">
+          <h4>Social</h4>
+          <a href="#" aria-label="Twitter">Twitter</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+       
+      </div>
+ <br>
+       <p>© 2026 Volt Electronics All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+    <script src="assets/js/products.js" defer></script>
+    <script src="assets/js/ui.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        UI.initCarousel(document.getElementById('promo-carousel'));
+        const featured = Catalog.PRODUCTS.filter(p=>p.featured).slice(0,8);
+        UI.mountProductGrid(document.getElementById('featured-grid'), featured);
+      });
+    </script>
+  </body>
+</html>

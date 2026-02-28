@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Cart — Volt Electronics</title>
+    <meta name="description" content="Review items in your shopping cart, update quantities, and proceed to checkout.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <nav class="nav-links flex" aria-label="Main">
+          <a href="products.html?category=audio">Audio</a>
+          <a href="products.html?category=computers">Computers</a>
+          <a href="products.html?category=wearables">Wearables</a>
+          <a href="products.html">All Products</a>
+        </nav>
+        <div class="actions flex">
+          <a href="account.html"><span data-auth-name>Account</span></a>
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+          <button class="mobile-toggle" data-mobile-toggle aria-label="Toggle menu">☰</button>
+        </div>
+      </div>
+      <div class="mobile-overlay" data-mobile-overlay></div>
+      <div class="mobile-drawer" data-mobile-menu aria-hidden="true">
+        <div class="mobile-drawer-header flex between">
+          <strong>Menu</strong>
+          <button class="mobile-toggle" data-mobile-close aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-drawer-body" aria-label="Mobile">
+          <a href="products.html?category=audio" data-variant="audio">Audio</a>
+          <a href="products.html?category=computers" data-variant="computers">Computers</a>
+          <a href="products.html?category=wearables" data-variant="wearables">Wearables</a>
+          <a href="products.html" data-variant="all">All Products</a>
+          <hr style="border-color:var(--color-border)">
+     
+      </div>
+    </header>
+
+    <main class="container section">
+      <h1 class="mb-2">Shopping Cart</h1>
+      <div class="grid grid-2">
+        <div class="surface p-16" style="border-radius:var(--radius)">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+          <div id="empty" class="muted mt-3 hide">Your cart is empty.</div>
+        </div>
+        <div class="stack">
+      <div class="surface p-16" style="border-radius:var(--radius)">
+            <h2 class="mb-2">Summary</h2>
+            <div class="flex between"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div class="flex between"><span>Shipping</span><strong id="shipping">$0.00</strong></div>
+            <div class="flex between"><span>Tax</span><strong id="tax">$0.00</strong></div>
+            <hr class="mt-2" style="border-color:var(--color-border)">
+            <div class="flex between"><span>Total</span><strong id="total">$0.00</strong></div>
+            <a class="btn mt-3" href="checkout.html">Proceed to Checkout</a>
+            <button class="btn btn-outline mt-2" id="clear">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <div class="brand"><span class="logo">⚡</span><span>Volt Electronics</span></div>
+          <p class="muted mt-2">Modern electronics for work and play.</p>
+        </div>
+      </div>
+     <br>
+       <p>© 2026 Volt Electronics All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const body = document.getElementById('cart-body');
+        const empty = document.getElementById('empty');
+        const subtotal = document.getElementById('subtotal');
+        const shipping = document.getElementById('shipping');
+        const tax = document.getElementById('tax');
+        const total = document.getElementById('total');
+
+        function render(){
+          const cart = App.getCart();
+          body.innerHTML = cart.map(i=>{
+            const sub = i.price * i.qty;
+            return `
+              <tr data-id="${i.id}" data-color="${i.variant?.color}" data-opt="${i.variant?.option}">
+                <td class="flex" data-label="Item">
+                  <img src="${i.img}" alt="${i.name}" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--color-border)">
+                  <div>
+                    <strong>${i.name}</strong>
+                    <div class="muted">Color: ${i.variant?.color} • ${i.variant?.option}</div>
+                  </div>
+                </td>
+                <td data-label="Price">${App.formatCurrency(i.price)}</td>
+                <td data-label="Qty">
+                  <input type="number" min="1" value="${i.qty}" class="input" style="width:80px" data-qty>
+                </td>
+                <td data-label="Subtotal">${App.formatCurrency(sub)}</td>
+                <td data-label="Remove"><button class="btn btn-danger" data-remove aria-label="Remove">×</button></td>
+              </tr>
+            `;
+          }).join('');
+          empty.classList.toggle('hide', !!cart.length);
+          const t = App.cartTotals();
+          subtotal.textContent = App.formatCurrency(t.subtotal);
+          shipping.textContent = App.formatCurrency(t.shipping);
+          tax.textContent = App.formatCurrency(t.tax);
+          total.textContent = App.formatCurrency(t.total);
+        }
+        render();
+        body.addEventListener('change', (e)=>{
+          if(e.target.matches('[data-qty]')){
+            const tr = e.target.closest('tr');
+            const id = tr.getAttribute('data-id'); const color = tr.getAttribute('data-color'); const opt = tr.getAttribute('data-opt');
+            App.updateQty(id, {color, option:opt}, Number(e.target.value)||1);
+            render();
+          }
+        });
+        body.addEventListener('click', (e)=>{
+          if(e.target.matches('[data-remove]')){
+            const tr = e.target.closest('tr');
+            const id = tr.getAttribute('data-id'); const color = tr.getAttribute('data-color'); const opt = tr.getAttribute('data-opt');
+            App.removeFromCart(id, {color, option:opt});
+            tr.remove();
+            render();
+          }
+        });
+        document.getElementById('clear').addEventListener('click', ()=> { App.clearCart(); render() });
+      });
+    </script>
+  </body>
+</html>

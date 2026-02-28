@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login — Volt Electronics</title>
+    <meta name="description" content="Sign in to view your profile and order history.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav flex between">
+        <a class="brand" href="index.html"><span class="logo">⚡</span><span>Volt Electronics</span></a>
+        <div class="actions flex">
+          <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
+        </div>
+      </div>
+    </header>
+    <main class="container section">
+      <div class="grid grid-2">
+        <form id="login" class="surface stack" style="border-radius:var(--radius); padding:1rem">
+          <h1>Login</h1>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" class="input" required>
+            <div class="error" data-err-email></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" class="input" required>
+            <div class="error" data-err-password></div>
+          </div>
+          <button class="btn" type="submit">Sign In</button>
+          <p class="muted">New here? <a href="signup.html">Create an account</a></p>
+        </form>
+        <div class="surface stack" style="border-radius:var(--radius); padding:1rem">
+          <h2>Benefits</h2>
+          <p class="muted">Track orders, save preferences, and faster checkout.</p>
+        </div>
+      </div>
+    </main>
+    <script src="assets/js/app.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        App.initHeader();
+        const form = document.getElementById('login');
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value.trim();
+          let valid = true;
+          if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ document.querySelector('[data-err-email]').textContent = 'Invalid email'; valid=false } else { document.querySelector('[data-err-email]').textContent='' }
+          if(password.length < 4){ document.querySelector('[data-err-password]').textContent = 'Min 4 characters'; valid=false } else { document.querySelector('[data-err-password]').textContent='' }
+          if(!valid) return;
+          App.login({ email, password });
+          location.href = 'account.html';
+        });
+      });
+    </script>
+  </body>
+</html>
+
